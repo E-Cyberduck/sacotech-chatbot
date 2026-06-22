@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SACOETEC FAQ Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --white:    #FFFFFF;
+  --offwhite: #F4F7F5;
+  --green:    #1A3E8C;
+  --green2:   #1A3E8C;
+  --green-lt: #E8F7EF;
+  --royal:    #1A3E8C;
+  --royal2:   #2451B3;
+  --royal-lt: #E8EEF9;
+  --border:   #D9E4DE;
+  --text:     #1C2B25;
+  --muted:    #6B8275;
+  --surface:  #FFFFFF;
+  --bg:       #EEF4F0;
+  --radius:   18px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 700px 500px at 0% 0%, rgba(27,127,79,0.08), transparent),
+    radial-gradient(ellipse 600px 400px at 100% 100%, rgba(26,62,140,0.07), transparent);
+  pointer-events: none;
+}
+
+/* ── WRAPPER ── */
+.wrapper {
+  width: 100%;
+  max-width: 500px;
+  height: 100vh;
+  max-height: 870px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 60px rgba(27,127,79,0.12), 0 4px 20px rgba(0,0,0,0.08), 0 0 0 1px var(--border);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(140deg, var(--royal) 0%, var(--green) 100%);
+  padding: 16px 18px 14px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+.header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -55deg, transparent, transparent 18px,
+    rgba(255,255,255,0.03) 18px, rgba(255,255,255,0.03) 19px
+  );
+  pointer-events: none;
+}
+.header-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+.logo-box {
+  width: 46px; height: 46px;
+  border-radius: 13px;
+  background: rgba(255,255,255,0.18);
+  border: 2px solid rgba(255,255,255,0.35);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+  animation: logoGlow 4s ease-in-out infinite alternate;
+}
+@keyframes logoGlow {
+  from { box-shadow: 0 0 0 0 rgba(255,255,255,0.1); }
+  to   { box-shadow: 0 0 0 6px rgba(255,255,255,0.08); }
+}
+.header-info { flex: 1; min-width: 0; }
+.header-info h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.header-info .sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.78);
+  font-weight: 400;
+  margin-top: 2px;
+  display: flex; align-items: center; gap: 5px;
+}
+.dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #7FFFB8;
+  animation: blink 2.2s step-end infinite;
+  flex-shrink: 0;
+}
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+.header-badge {
+  background: rgba(255,255,255,0.22);
+  border: 1px solid rgba(255,255,255,0.35);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+.header-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  position: relative;
+  flex-wrap: wrap;
+}
+.hlink {
+  font-size: 10.5px;
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  display: flex; align-items: center; gap: 4px;
+  transition: color 0.2s;
+}
+.hlink:hover { color: #fff; }
+
+/* ── TABS ── */
+.tabs {
+  background: var(--offwhite);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 12px;
+  display: flex; gap: 6px;
+  overflow-x: auto; flex-shrink: 0;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex-shrink: 0;
+  padding: 5px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--muted);
+  transition: all 0.18s;
+  font-family: 'Outfit', sans-serif;
+}
+.tab:hover { border-color: var(--green2); color: var(--green); }
+.tab.active { background: var(--green); color: #fff; border-color: var(--green); }
+
+/* ── MESSAGES ── */
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  background: var(--offwhite);
+}
+.messages::-webkit-scrollbar { width: 3px; }
+.messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+.msg { display: flex; gap: 8px; animation: msgIn 0.28s cubic-bezier(0.34,1.4,0.64,1); }
+@keyframes msgIn {
+  from { opacity:0; transform: translateY(10px) scale(0.97); }
+  to   { opacity:1; transform: translateY(0) scale(1); }
+}
+.msg.user { flex-direction: row-reverse; }
+
+.av {
+  width: 30px; height: 30px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.bot  .av { background: linear-gradient(135deg, var(--royal), var(--green)); }
+.user .av { background: linear-gradient(135deg, var(--green), var(--green2)); }
+
+.bubble {
+  max-width: 80%;
+  padding: 11px 14px;
+  border-radius: 15px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text);
+}
+.bot  .bubble {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top-left-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.user .bubble {
+  background: linear-gradient(135deg, var(--royal), var(--royal2));
+  color: #fff;
+  border-top-right-radius: 4px;
+  box-shadow: 0 2px 8px rgba(26,62,140,0.2);
+}
+
+.bubble strong, .bubble b { color: var(--royal); font-weight: 700; }
+.user .bubble strong, .user .bubble b { color: #B8CFFF; }
+.bubble a { color: var(--green); text-decoration: underline; font-weight: 500; }
+.bubble ul, .bubble ol { padding-left: 16px; margin-top: 5px; }
+.bubble li { margin-bottom: 3px; }
+
+/* tag badges */
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 7px;
+  font-family: 'Outfit', sans-serif;
+}
+.tag.green  { background: var(--green-lt); color: var(--green); }
+.tag.royal  { background: var(--royal-lt); color: var(--royal); }
+.tag.teal   { background: #E6F7F5; color: #0F7B6C; }
+.tag.amber  { background: #FEF3E2; color: #B45309; }
+
+/* ── SCHOOL CARDS ── */
+.school-card {
+  background: var(--offwhite);
+  border: 1.5px solid var(--border);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 10px 13px;
+  margin-top: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.school-card:hover {
+  border-left-color: var(--royal);
+  background: var(--royal-lt);
+  transform: translateX(2px);
+}
+.school-card .sc-name { font-size: 12.5px; font-weight: 700; color: var(--royal); }
+.school-card .sc-count { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ── DEPT PILLS ── */
+.dept-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+.dept-pill {
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--text);
+  transition: all 0.18s;
+  font-family: 'Outfit', sans-serif;
+  text-align: left;
+}
+.dept-pill:hover { background: var(--green); color: #fff; border-color: var(--green); }
+
+/* ── QUICK REPLIES ── */
+.qr-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.qr {
+  padding: 5px 12px;
+  border-radius: 16px;
+  border: 1.5px solid var(--green2);
+  background: var(--green-lt);
+  color: var(--green);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: 'Outfit', sans-serif;
+}
+.qr:hover { background: var(--green); color: #fff; }
+
+/* ── TYPING ── */
+.typing-dots { display: flex; gap: 5px; align-items: center; padding: 4px 0; }
+.typing-dots span {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  animation: bounce 1.2s ease-in-out infinite;
+}
+.typing-dots span:nth-child(1) { background: var(--green); }
+.typing-dots span:nth-child(2) { background: var(--royal); animation-delay: 0.18s; }
+.typing-dots span:nth-child(3) { background: var(--green2); animation-delay: 0.36s; }
+@keyframes bounce {
+  0%,60%,100% { transform: translateY(0); }
+  30%          { transform: translateY(-7px); }
+}
+
+/* ── INPUT ── */
+.input-area {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  padding: 11px 13px;
+  display: flex; align-items: center; gap: 9px;
+  flex-shrink: 0;
+}
+.input-area input {
+  flex: 1;
+  background: var(--offwhite);
+  border: 1.5px solid var(--border);
+  border-radius: 25px;
+  padding: 9px 16px;
+  color: var(--text);
+  font-size: 13px;
+  font-family: 'Outfit', sans-serif;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-area input::placeholder { color: var(--muted); }
+.input-area input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(27,127,79,0.1); }
+.send-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--green), var(--royal));
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  color: white;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 3px 10px rgba(27,127,79,0.3);
+  flex-shrink: 0;
+}
+.send-btn:hover { transform: scale(1.08); box-shadow: 0 5px 16px rgba(27,127,79,0.4); }
+.send-btn:active { transform: scale(0.93); }
+
+.footer {
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--muted);
+  padding: 5px 14px 9px;
+  flex-shrink: 0;
+  background: var(--white);
+}
+.footer a { color: var(--royal); text-decoration: none; font-weight: 500; }
+
+/* dept detail answer */
+.dept-detail {
+  background: var(--green-lt);
+  border: 1px solid rgba(27,127,79,0.2);
+  border-radius: 10px;
+  padding: 10px 13px;
+  margin-top: 8px;
+}
+.dept-detail .dept-title { font-size: 13px; font-weight: 700; color: var(--green); margin-bottom: 5px; }
+.dept-detail p { font-size: 12.5px; color: var(--text); line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div class="logo-box">🎓</div>
+      <div class="header-info">
+        <h1>SACOETEC Help Assistant</h1>
+        <div class="sub"><span class="dot"></span>Sikiru Adetona College · Online Now</div>
+      </div>
+      <span class="header-badge">FAQ Bot</span>
+    </div>
+    <div class="header-links">
+      <a class="hlink" href="https://tasce.edu.ng/site" target="_blank">🌐 tasce.edu.ng/site</a>
+      <a class="hlink" href="tel:+2348034714843">📞 +234 803 471 4843</a>
+      <a class="hlink" href="mailto:info@tasce.edu.ng">✉️ info@tasce.edu.ng</a>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="setTab('all',this)">🔍 All</button>
+    <button class="tab" onclick="setTab('admissions',this)">📋 Admissions</button>
+    <button class="tab" onclick="setTab('schools',this)">🏫 Schools</button>
+    <button class="tab" onclick="setTab('fees',this)">💰 Fees</button>
+    <button class="tab" onclick="setTab('campus',this)">🏛️ Campus</button>
+    <button class="tab" onclick="setTab('exams',this)">📝 Exams</button>
+  </div>
+
+  <!-- MESSAGES -->
+  <div class="messages" id="messages"></div>
+
+  <!-- INPUT -->
+  <div class="input-area">
+    <input type="text" id="inp" placeholder="Ask anything about SACOETEC…" autocomplete="off" />
+    <button class="send-btn" onclick="send()">➤</button>
+  </div>
+  <div class="footer">Developed by OGBONNAYA CHIKADIBIA OGBA · <a href="https://tasce.edu.ng/site" target="_blank">tasce.edu.ng/site</a> · Omu-Ijebu, Ogun State</div>
+</div>
+
+<script>
+// ── SCHOOL & DEPARTMENT DATA ──────────────────────────────────────────────────
+const schools = [
+  {
+    name: "School of Arts and Science",
+    emoji: "🎨",
+    tag: "green",
+    depts: [
+      { name: "Christian Religious Studies", emoji: "✝️", desc: "Covers biblical history, theology, Christian ethics, and religious education — preparing graduates for ministry, teaching, and public service." },
+      { name: "Islamic Studies", emoji: "☪️", desc: "Offers in-depth study of the Quran, Hadith, Islamic jurisprudence, history, and philosophy for teaching and religious leadership careers." },
+      { name: "Economics", emoji: "📈", desc: "Teaches micro and macro-economics, statistics, development economics, and econometrics for careers in finance, policy, and research." },
+      { name: "Political Science", emoji: "🏛️", desc: "Covers governance, international relations, public administration, and political theory for careers in government, law, and diplomacy." },
+      { name: "Social Studies", emoji: "🌍", desc: "Integrates geography, history, civics, and sociology to train educators and social researchers for schools and public institutions." },
+      { name: "History", emoji: "📜", desc: "Explores Nigerian, African, and world history — preparing students for careers in research, education, journalism, and public service." },
+      { name: "Geography", emoji: "🗺️", desc: "Studies physical and human geography, GIS, cartography, and environmental science for education, planning, and fieldwork roles." }
+    ]
+  },
+  {
+    name: "School of Education",
+    emoji: "📚",
+    tag: "royal",
+    depts: [
+      { name: "Primary Education", emoji: "🏫", desc: "Trains teachers for basic education, covering pedagogy, child development, and core primary school subjects." },
+      { name: "Early Childhood Care and Education", emoji: "🧒", desc: "Focuses on child development from birth to age 8, preparing graduates to work in nurseries, kindergartens, and early learning centres." },
+      { name: "General Studies in Education", emoji: "📖", desc: "A broad foundation in educational theory, philosophy, and practice — ideal for cross-disciplinary teaching roles." },
+      { name: "Educational Foundation", emoji: "🏗️", desc: "Covers the philosophical, sociological, and historical foundations of education to ground students in educational thought." },
+      { name: "Curriculum & Instruction Studies", emoji: "📝", desc: "Focuses on curriculum design, instructional strategies, and lesson planning for effective classroom teaching and school leadership." },
+      { name: "Educational Psychology", emoji: "🧠", desc: "Studies how learners think, develop, and are motivated — equipping graduates for guidance counselling, school psychology, and special education." }
+    ]
+  },
+  {
+    name: "School of Science",
+    emoji: "🔬",
+    tag: "teal",
+    depts: [
+      { name: "Biology", emoji: "🧬", desc: "Covers genetics, ecology, microbiology, and cell biology — preparing students for teaching, laboratory science, and health-related careers." },
+      { name: "Mathematics", emoji: "➕", desc: "Includes pure and applied mathematics, statistics, and quantitative methods for education, engineering support, and data roles." },
+      { name: "Computer Science", emoji: "💻", desc: "Covers programming, algorithms, databases, networking, and software engineering across a 4-year programme with industrial training in Year 3." },
+      { name: "Physical and Health Education", emoji: "🏃", desc: "Trains educators in sports science, physiology, health promotion, and physical fitness for schools and health institutions." },
+      { name: "Chemistry", emoji: "⚗️", desc: "Includes organic, inorganic, and physical chemistry with laboratory practice — for education, laboratory, and research careers." },
+      { name: "Physics", emoji: "⚛️", desc: "Covers mechanics, electromagnetism, optics, and modern physics for teaching, engineering, and applied science roles." },
+      { name: "Integrated Science", emoji: "🌱", desc: "A multidisciplinary science programme combining biology, chemistry, physics, and earth science for broad-based science teaching." }
+    ]
+  },
+  {
+    name: "School of Vocational and Technical Education",
+    emoji: "⚙️",
+    tag: "amber",
+    depts: [
+      { name: "Agricultural Science", emoji: "🌾", desc: "Covers crop production, animal husbandry, farm management, and agricultural extension — for education and food industry roles." },
+      { name: "Business Education", emoji: "💼", desc: "Teaches accounting, office management, entrepreneurship, and business communication for commerce education and enterprise." },
+      { name: "Fine and Applied Arts", emoji: "🎨", desc: "Covers drawing, painting, sculpture, graphic design, and art history — preparing creative graduates for teaching and studio practice." },
+      { name: "Home Economics", emoji: "🏠", desc: "Includes food science, textile, family studies, and consumer education for teaching, catering, and social services." },
+      { name: "Technical Education", emoji: "🔧", desc: "Provides hands-on skills in technical drawing, workshop practice, and technology education for vocational training institutions." }
+    ]
+  }
+];
+
+// dept lookup by name
+const deptMap = {};
+schools.forEach(s => s.depts.forEach(d => { deptMap[d.name.toLowerCase()] = { ...d, school: s.name }; }));
+
+// ── FAQ DATA ──────────────────────────────────────────────────────────────────
+const faqs = [
+  // ADMISSIONS
+  {
+    cat: "admissions",
+    q: ["admission", "apply", "application", "requirement", "enroll", "register", "how to get in", "jamb", "utme", "entry"],
+    a: () => `<span class="tag royal">📋 Admissions</span><br>
+      <strong>Programs Offered:</strong>
+      <ul>
+        <li>🎓 <strong>NCE</strong> (Nigeria Certificate in Education)</li>
+        <li>🎓 <strong>DEGREE</strong> Programmes</li>
+        <li>🎓 <strong>DIRECT ENTRY</strong> Admission</li>
+      </ul>
+      <strong>UTME Cut-off Marks:</strong>
+      <ul>
+        <li>NCE: <strong>100</strong> and above</li>
+        <li>Degree: <strong>160</strong> and above</li>
+      </ul>
+      <strong>Other Requirements:</strong>
+      <ul>
+        <li>O'Level result with credits in 5 subjects (including English & Maths)</li>
+        <li>Post-UTME / Entrance screening — check the portal for dates</li>
+        <li>Complete application at <a href="https://tasce.edu.ng/site" target="_blank">tasce.edu.ng/site</a></li>
+      </ul>`,
+    qr: ["Post-UTME details?", "Direct Entry?", "Schools & Departments?"]
+  },
+  {
+    cat: "admissions",
+    q: ["programs offered", "programmes offered", "nce", "degree programme", "what programs", "courses run", "study options", "qualification offered"],
+    a: () => `<span class="tag royal">📋 Programs Offered</span><br>
+      SACOETEC runs <strong>three (3)</strong> categories of academic programmes:
+      <ul>
+        <li>🎓 <strong>NCE</strong> — Nigeria Certificate in Education (Cut-off mark: <strong>100</strong>)</li>
+        <li>🎓 <strong>DEGREE</strong> Programmes (Cut-off mark: <strong>160</strong>)</li>
+        <li>🎓 <strong>DIRECT ENTRY</strong> — for ND/HND/A-Level holders</li>
+      </ul>
+      All three pathways are available across the four schools and twenty-five departments.`,
+    qr: ["Admission requirements?", "Direct Entry details?", "Cut-off mark?"]
+  },
+  {
+    cat: "admissions",
+    q: ["cut off", "cutoff", "cut-off mark", "minimum score", "minimum utme", "jamb score needed", "required score"],
+    a: () => `<span class="tag royal">📋 UTME Cut-off Marks</span><br>
+      <ul>
+        <li>🎓 <strong>NCE:</strong> minimum cut-off of <strong>100</strong></li>
+        <li>🎓 <strong>Degree:</strong> minimum cut-off of <strong>160</strong></li>
+      </ul>
+      Meeting the cut-off mark qualifies you for Post-UTME screening, not automatic admission.<br><br>
+      📞 <strong>+234 803 471 4843</strong>`,
+    qr: ["Admission requirements?", "Post-UTME details?"]
+  },
+  {
+    cat: "admissions",
+    q: ["post-utme", "post utme", "screening date", "screening"],
+    a: () => `<span class="tag royal">📋 Admissions</span><br>
+      <strong>Post-UTME Screening</strong> is typically held <strong>6–8 weeks</strong> after JAMB results are released.<br><br>
+      Check the official website or call <strong>+234 803 471 4843</strong> for the current schedule.<br><br>
+      Bring your JAMB printout, O'Level result, and a valid ID.`,
+    qr: ["Admission requirements?", "Direct Entry?"]
+  },
+  {
+    cat: "admissions",
+    q: ["direct entry", "de admission", "diploma entry", "nd holder"],
+    a: () => `<span class="tag royal">📋 Direct Entry (DE)</span><br>
+      <strong>Direct Entry</strong> is one of SACOETEC's three official admission pathways (alongside NCE and Degree programmes).<br><br>
+      Candidates with ND (Upper Credit or above) or A-Level results are eligible.<br><br>
+      Submit your DE form via JAMB and complete SACOETEC's supplementary form.<br><br>
+      📞 <strong>+234 803 471 4843</strong> &nbsp;|&nbsp; ✉️ <a href="mailto:info@tasce.edu.ng">info@tasce.edu.ng</a>`,
+    qr: ["Admission requirements?", "Cut-off mark?", "Schools & Departments?"]
+  },
+
+  // SCHOOLS
+  {
+    cat: "schools",
+    q: ["school", "schools", "faculty", "department", "departments", "course", "courses", "programme", "programs", "what do you offer", "available"],
+    a: () => {
+      let html = `<span class="tag green">🏫 Schools & Departments</span><br>
+        SACOETEC has <strong>4 Schools</strong>. Tap a school to see its departments:`;
+      schools.forEach(s => {
+        html += `<div class="school-card" onclick="showSchool('${s.name}')">
+          <div class="sc-name">${s.emoji} ${s.name}</div>
+          <div class="sc-count">${s.depts.length} departments — tap to explore</div>
+        </div>`;
+      });
+      return html;
+    },
+    qr: ["Arts & Science?", "School of Education?", "School of Science?", "Vocational & Technical?"]
+  },
+  {
+    cat: "schools",
+    q: ["arts and science", "arts & science", "christian religious", "islamic studies", "economics", "political science", "social studies", "history", "geography"],
+    a: () => schoolHtml(0),
+    qr: ["School of Education?", "School of Science?", "Vocational & Technical?"]
+  },
+  {
+    cat: "schools",
+    q: ["school of education", "primary education", "early childhood", "educational foundation", "curriculum", "educational psychology", "general studies in education"],
+    a: () => schoolHtml(1),
+    qr: ["Arts & Science?", "School of Science?", "Vocational & Technical?"]
+  },
+  {
+    cat: "schools",
+    q: ["school of science", "biology", "mathematics", "computer science", "physical and health", "chemistry", "physics", "integrated science"],
+    a: () => schoolHtml(2),
+    qr: ["Arts & Science?", "School of Education?", "Vocational & Technical?"]
+  },
+  {
+    cat: "schools",
+    q: ["vocational", "technical education", "agricultural science", "business education", "fine art", "applied arts", "home economics", "technical"],
+    a: () => schoolHtml(3),
+    qr: ["Arts & Science?", "School of Education?", "School of Science?"]
+  },
+
+  // SCHOOL FEES
+  {
+    cat: "School fees",
+    q: ["school fee", "fees", "tuition", "payment", "cost", "how much", "school fees", "accept", "charge"],
+    a: () => `<span class="tag green">💰 Fees & Payments</span><br>
+      <strong>Estimated Annual School Fees:</strong>
+      <ul>
+        <li>Tuition: ₦<strong>100,000 – ₦300,000</strong> (varies by department)</li>
+        <li>Accommodation: ₦<strong>35,000 – ₦60,000</strong> per session</li>
+        <li>Acceptance fee (new students): ₦<strong>40,000</strong></li>
+      </ul>
+      Pay via the portal at <a href="https://tasce.edu.ng/site" target="_blank">tasce.edu.ng/site</a> using Remita or bank transfer.<br><br>
+      📞 Fee enquiries: <strong>+234 803 471 4843</strong>`,
+    qr: ["Scholarship available?", "Payment deadline?"]
+  },
+  {
+    cat: "fees",
+    q: ["scholarship", "bursary", "grant", "financial aid", "waiver"],
+    a: () => `<span class="tag green">💰 Scholarships & Aid</span><br>
+      <ul>
+        <li>Ogun State Government bursary for state indigenes</li>
+        <li>Federal Government scholarship for first-class students</li>
+        <li>Departmental merit awards (top 3 students per level)</li>
+        <li>Private donor scholarships — enquire at Student Affairs office</li>
+      </ul>
+      ✉️ <a href="mailto:info@tasce.edu.ng">info@tasce.edu.ng</a>`,
+    qr: ["Fee amount?", "Payment deadline?"]
+  },
+  {
+    cat: "fees",
+    q: ["payment deadline", "when to pay", "remita", "bank transfer", "pay portal"],
+    a: () => `<span class="tag green">💰 Payment Deadline</span><br>
+      Fees must be paid within the <strong>first 4 weeks</strong> of each semester.<br>
+      Late payment attracts a <strong>₦5,000 surcharge</strong>.<br><br>
+      Pay at <a href="https://tasce.edu.ng/site" target="_blank">tasce.edu.ng/site</a> via Remita.<br>
+      For payment help: <strong>+234 803 471 4843</strong>`,
+    qr: ["Fee amount?", "Scholarship?"]
+  },
+
+  // CAMPUS
+  {
+    cat: "campus",
+    q: ["campus", "location", "address", "where", "facility", "hostel", "accommodation", "lab", "contact", "phone", "email", "office", "find", "directions"],
+    a: () => `<span class="tag royal">🏛️ Campus & Contact</span><br>
+      <ul>
+        <li>👩‍🏫 <strong>Head of Institution:</strong> Dr. Modupe Ayodele Oba-Adenuga (Provost)</li>
+        <li>📍 <strong>Address:</strong> Omu-Ijebu, via Ijebu-Ode, Ogun State, Nigeria</li>
+        <li>📞 <strong>Phone:</strong> <a href="tel:+2348034714843">+234 803 471 4843</a></li>
+        <li>✉️ <strong>Email:</strong> <a href="mailto:info@tasce.edu.ng">info@tasce.edu.ng</a></li>
+        <li>🌐 <strong>Website:</strong> <a href="https://tasce.edu.ng/site" target="_blank">tasce.edu.ng/site</a></li>
+        <li>🏠 Hostels available both on and off campus</li>
+        <li>🛺 Tricycles available from the gate to lecture halls</li>
+        <li>💻 ICT Centre & e-Library</li>
+        <li>⚗️ Science & Engineering laboratories</li>
+        <li>🏥 Campus clinic</li>
+      </ul>`,
+    qr: ["Head of Institution?", "Hostel availability?", "Transportation?"]
+  },
+  {
+    cat: "campus",
+    q: ["head of institution", "provost", "rector", "who is in charge", "head of school", "principal", "who runs", "oba-adenuga", "modupe", "ayodele"],
+    a: () => `<span class="tag royal">👩‍🏫 Head of Institution</span><br>
+      The Provost and Head of Institution of SACOETEC is:<br><br>
+      <strong>Dr. Modupe Ayodele Oba-Adenuga</strong><br><br>
+      For official correspondence, please contact the Provost's office via:<br>
+      📞 <strong>+234 803 471 4843</strong> &nbsp;|&nbsp; ✉️ <a href="mailto:info@tasce.edu.ng">info@tasce.edu.ng</a>`,
+    qr: ["Campus location?", "Contact info?"]
+  },
+  {
+    cat: "campus",
+    q: ["transportation", "transport", "tricycle", "keke", "shuttle", "bus", "movement on campus", "how to move around", "get to lecture hall", "commute"],
+    a: () => `<span class="tag royal">🛺 Transportation</span><br>
+      <strong>Tricycles (Keke)</strong> are readily available from the school gate to the lecture halls, making movement around campus quick and convenient for students and staff.<br><br>
+      Off-campus transportation to Ijebu-Ode and surrounding towns is also accessible from the main gate.`,
+    qr: ["Campus facilities?", "Accommodation?"]
+  },
+  {
+    cat: "campus",
+    q: ["hostel", "room", "lodge", "boarding", "stay on campus"],
+    a: () => `<span class="tag royal">🏛️ Accommodation</span><br>
+      <strong>Hostels are available both on and off campus</strong> at SACOETEC.<br><br>
+      On-campus hostels are allocated on a <strong>first-come, first-served</strong> basis after acceptance of admission. Off-campus housing is also widely available around Omu-Ijebu and Ijebu-Ode for students who prefer it.<br><br>
+      📞 Hostel enquiries: <strong>+234 803 471 4843</strong>`,
+    qr: ["Transportation?", "Campus location?", "Contact info?"]
+  },
+  {
+    cat: "campus",
+    q: ["library", "book", "reading", "e-library"],
+    a: () => `<span class="tag royal">🏛️ Library Hours</span><br>
+      <ul>
+        <li>Monday – Friday: <strong>8:00 AM – 9:00 PM</strong></li>
+        <li>Saturday: <strong>9:00 AM – 5:00 PM</strong></li>
+        <li>Sunday: <strong>Closed</strong></li>
+      </ul>
+      e-Library is accessible 24/7 via <a href="https://tasce.edu.ng/site" target="_blank">tasce.edu.ng/site</a>`,
+    qr: ["Campus facilities?", "Contact info?"]
+  },
+  {
+    cat: "campus",
+    q: ["website", "portal", "online", "web", "link", "url", "site"],
+    a: () => `<span class="tag royal">🌐 School Website</span><br>
+      Official website: <a href="https://tasce.edu.ng/site" target="_blank"><strong>tasce.edu.ng/site</strong></a><br><br>
+      The portal gives access to student results, fee payment, and online applications.`,
+    qr: ["Contact info?", "Admissions?"]
+  },
+
+  // EXAMS
+  {
+    cat: "exams",
+    q: ["exam", "result", "gpa", "cgpa", "test", "grade", "carryover", "carry-over", "retake", "timetable", "schedule", "score"],
+    a: () => `<span class="tag teal">📝 Exams & Results</span><br>
+      <ul>
+        <li>Semester exams hold at the end of each semester</li>
+        <li>Minimum attendance: <strong>75%</strong> to sit exams</li>
+        <li>Results published within <strong>4–6 weeks</strong> on the portal</li>
+        <li>Minimum pass mark: <strong>40/100</strong></li>
+        <li>Students with carryovers may register for supplementary exams</li>
+      </ul>`,
+    qr: ["How to check results?", "CGPA grading?", "Carryover rules?"]
+  },
+  {
+    cat: "exams",
+    q: ["check result", "view result", "see my grade", "result portal"],
+    a: () => `<span class="tag teal">📝 Checking Results</span><br>
+      <ol>
+        <li>Visit <a href="https://tasce.edu.ng/site" target="_blank">tasce.edu.ng/site</a></li>
+        <li>Log in with your matric number & password</li>
+        <li>Go to <strong>Academics → Results</strong></li>
+      </ol><br>
+      Results are only visible after all fees are cleared.<br>
+      For help: <strong>+234 803 471 4843</strong>`,
+    qr: ["CGPA grading?", "Carryover rules?"]
+  },
+  {
+    cat: "exams",
+    q: ["cgpa", "grading", "grade point", "classification", "first class", "second class", "gpa scale"],
+    a: () => `<span class="tag teal">📝 CGPA Classification</span><br>
+      <ul>
+        <li>4.50 – 5.00 → <strong>First Class</strong> 🏆</li>
+        <li>3.50 – 4.49 → <strong>Second Class Upper</strong></li>
+        <li>2.40 – 3.49 → <strong>Second Class Lower</strong></li>
+        <li>1.50 – 2.39 → <strong>Third Class</strong></li>
+        <li>Below 1.50 → <strong>Pass / Probation</strong></li>
+      </ul>`,
+    qr: ["How to check results?", "Exam rules?"]
+  }
+];
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+function schoolHtml(idx) {
+  const s = schools[idx];
+  let html = `<span class="tag ${s.tag}">${s.emoji} ${s.name}</span><br>
+    <strong>${s.depts.length} Departments</strong> — tap any department for details:<div class="dept-grid">`;
+  s.depts.forEach(d => {
+    html += `<button class="dept-pill" onclick="showDept('${d.name.replace(/'/g,"\\'")}')">
+      ${d.emoji} ${d.name}
+    </button>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function showSchool(name) {
+  const idx = schools.findIndex(s => s.name === name);
+  if (idx === -1) return;
+  addMsg(name, 'user');
+  showTyping();
+  setTimeout(() => {
+    removeTyping();
+    addMsg(schoolHtml(idx), 'bot');
+    addQR(["All Schools?", "Admissions?", "Fees?"]);
+  }, 700);
+}
+
+function showDept(name) {
+  const d = deptMap[name.toLowerCase()];
+  if (!d) return;
+  addMsg(name, 'user');
+  showTyping();
+  setTimeout(() => {
+    removeTyping();
+    const html = `<span class="tag green">🎓 Department Info</span><br>
+      <div class="dept-detail">
+        <div class="dept-title">${d.emoji} ${d.name}</div>
+        <p>${d.desc}</p>
+      </div>
+      <br><strong>School:</strong> ${d.school}`;
+    addMsg(html, 'bot');
+    addQR(["All Schools?", "Other departments?", "Admissions?"]);
+  }, 700);
+}
+
+// ── CORE ──────────────────────────────────────────────────────────────────────
+let activeTab = 'all';
+const msgEl = document.getElementById('messages');
+const inpEl = document.getElementById('inp');
+
+function setTab(cat, btn) {
+  activeTab = cat;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function scrollDown() { setTimeout(() => msgEl.scrollTop = msgEl.scrollHeight, 80); }
+
+function addMsg(html, role) {
+  const wrap = document.createElement('div');
+  wrap.className = `msg ${role}`;
+  const av = document.createElement('div');
+  av.className = 'av';
+  av.textContent = role === 'bot' ? '🎓' : '👤';
+  const bub = document.createElement('div');
+  bub.className = 'bubble';
+  bub.innerHTML = html;
+  wrap.appendChild(av);
+  wrap.appendChild(bub);
+  msgEl.appendChild(wrap);
+  scrollDown();
+  return bub;
+}
+
+function showTyping() {
+  const wrap = document.createElement('div');
+  wrap.className = 'msg bot';
+  wrap.id = 'typing';
+  wrap.innerHTML = `<div class="av" style="background:linear-gradient(135deg,var(--royal),var(--green))">🎓</div>
+    <div class="bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+  msgEl.appendChild(wrap);
+  scrollDown();
+}
+function removeTyping() { document.getElementById('typing')?.remove(); }
+
+function addQR(arr) {
+  const wrap = document.createElement('div');
+  wrap.className = 'qr-wrap';
+  arr.forEach(r => {
+    const b = document.createElement('button');
+    b.className = 'qr';
+    b.textContent = r;
+    b.onclick = () => handleInput(r);
+    wrap.appendChild(b);
+  });
+  msgEl.lastElementChild?.querySelector('.bubble')?.appendChild(wrap);
+  scrollDown();
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// SMART NLU ENGINE — handles random/free-form phrasing
+// Tokenises input, expands abbreviations/typos, scores FAQs + Schools + Depts,
+// and returns whichever knowledge-base item scores highest overall.
+// ════════════════════════════════════════════════════════════════════════════
+
+// common stop-words ignored when scoring (don't help identify topic)
+const STOP_WORDS = new Set(["a","an","the","is","are","was","were","do","does","did","can","could",
+  "will","would","should","i","you","we","they","he","she","it","my","your","our","their","to","of",
+  "for","in","on","at","and","or","but","with","about","what","when","where","how","why","who","which",
+  "pls","please","kindly","tell","me","want","wanna","know","need","get","give","there","any","am",
+  "be","been","this","that","these","those","sacoetec","school","college","na","abi","sir","madam"]);
+
+// common abbreviation / slang / typo expansions → normalised full words
+const SYNONYM_MAP = {
+  "cs": "computer science", "comp sci": "computer science", "compsci": "computer science",
+  "comp": "computer", "biz": "business", "bus ed": "business education",
+  "crk": "christian religious studies", "crs": "christian religious studies", "ire": "islamic studies",
+  "isl": "islamic studies", "econs": "economics", "econ": "economics", "poli sci": "political science",
+  "polsc": "political science", "govt": "political science", "geo": "geography",
+  "hist": "history", "soc studies": "social studies", "phe": "physical and health education",
+  "p.h.e": "physical and health education", "chem": "chemistry", "phy": "physics", "phys": "physics",
+  "bio": "biology", "maths": "mathematics", "math": "mathematics", "integ sci": "integrated science",
+  "ag sci": "agricultural science", "agric": "agricultural science", "agriculture": "agricultural science",
+  "home econs": "home economics", "fine art": "fine and applied arts", "art": "fine and applied arts",
+  "tech ed": "technical education", "ece": "early childhood care and education",
+  "early childhood": "early childhood care and education", "primary ed": "primary education",
+  "ed psych": "educational psychology", "edu psych": "educational psychology",
+  "curriculum studies": "curriculum & instruction studies", "gen studies": "general studies in education",
+  "ed foundation": "educational foundation", "wat": "what", "watz": "what is", "wat's": "what is",
+  "hw": "how", "hw much": "how much", "sch": "school", "dept": "department", "depts": "departments",
+  "uni": "school", "admisson": "admission", "addmission": "admission", "addmision": "admission",
+  "regn": "registration", "regstration": "registration", "scholarsip": "scholarship",
+  "scholaship": "scholarship", "skolarship": "scholarship", "skul": "school", "skools": "schools",
+  "schools": "school", "fees": "fee", "tutition": "tuition", "tution": "tuition",
+  "hostle": "hostel", "hostels": "hostel", "accomodation": "accommodation", "acommodation": "accommodation",
+  "libary": "library", "libray": "library", "examz": "exam", "exam's": "exam", "carryover": "carry over",
+  "carry-over": "carry over", "gpa": "cgpa", "addres": "address", "adress": "address",
+  "fone": "phone", "fon": "phone", "contat": "contact", "kontact": "contact", "wesite": "website",
+  "websit": "website", "portl": "portal", "portall": "portal", "matric": "matriculation",
+  "jamb": "jamb utme", "post utme": "post-utme", "postutme": "post-utme", "de": "direct entry",
+  "nd": "national diploma", "hnd": "higher national diploma", "nce": "nigeria certificate in education",
+  "1st class": "first class", "2nd class": "second class upper", "apply": "application",
+  "applying": "application", "enrol": "enroll", "enrolment": "enrollment", "regsiter": "register",
+  "lokated": "located", "wia": "where", "abeg": "please", "una": "your", "wetin": "what",
+};
+
+// Pre-tokenised, normalised keyword sets for fast scoring (built once)
+function tokenize(str) {
+  return str.toLowerCase()
+    .replace(/[^\w\s&-]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+function normaliseText(raw) {
+  let text = " " + raw.toLowerCase().trim() + " ";
+  // expand multi-word synonyms first (longest match first to avoid partial overlap issues)
+  const keys = Object.keys(SYNONYM_MAP).sort((a, b) => b.length - a.length);
+  keys.forEach(k => {
+    const re = new RegExp("\\b" + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + "\\b", "g");
+    text = text.replace(re, SYNONYM_MAP[k]);
+  });
+  return text.trim();
+}
+
+function contentTokens(raw) {
+  return tokenize(normaliseText(raw)).filter(t => !STOP_WORDS.has(t) && t.length > 1);
+}
+
+// Levenshtein distance for fuzzy/typo matching on short tokens
+function levenshtein(a, b) {
+  if (a === b) return 0;
+  const al = a.length, bl = b.length;
+  if (al === 0) return bl;
+  if (bl === 0) return al;
+  const dp = Array.from({ length: al + 1 }, () => new Array(bl + 1).fill(0));
+  for (let i = 0; i <= al; i++) dp[i][0] = i;
+  for (let j = 0; j <= bl; j++) dp[0][j] = j;
+  for (let i = 1; i <= al; i++) {
+    for (let j = 1; j <= bl; j++) {
+      dp[i][j] = a[i-1] === b[j-1]
+        ? dp[i-1][j-1]
+        : 1 + Math.min(dp[i-1][j-1], dp[i-1][j], dp[i][j-1]);
+    }
+  }
+  return dp[al][bl];
+}
+
+// fuzzy "contains" check — exact substring OR close Levenshtein on tokens
+function fuzzyContains(haystackTokens, needle) {
+  const needleTokens = needle.split(/\s+/);
+  if (needleTokens.length === 1) {
+    return haystackTokens.some(t => {
+      if (t === needle) return true;
+      if (t.length > 3 && needle.length > 3) {
+        const maxDist = needle.length <= 5 ? 1 : 2;
+        return levenshtein(t, needle) <= maxDist;
+      }
+      return false;
+    });
+  }
+  // multi-word needle: check substring presence in joined haystack
+  return (" " + haystackTokens.join(" ") + " ").includes(" " + needle + " ");
+}
+
+// Build searchable keyword sets for schools & departments automatically
+// (so we never need to hand-write keyword lists for these — name + words from name + description)
+function buildAutoKeywords(name, desc) {
+  const fromName = tokenize(name.toLowerCase()).filter(t => !STOP_WORDS.has(t) && t.length > 2);
+  const fromDesc = desc ? tokenize(desc.toLowerCase()).filter(t => !STOP_WORDS.has(t) && t.length > 3) : [];
+  return Array.from(new Set([...fromName, ...fromDesc]));
+}
+
+schools.forEach(s => { s._kw = buildAutoKeywords(s.name, ""); });
+schools.forEach(s => s.depts.forEach(d => { d._kw = buildAutoKeywords(d.name, d.desc); d._school = s.name; }));
+
+// ── SCORING ──────────────────────────────────────────────────────────────────
+function scoreAgainst(tokens, rawLower, keywordList, weight) {
+  weight = weight || 1;
+  let score = 0;
+  keywordList.forEach(kw => {
+    const kwLower = kw.toLowerCase();
+    if (rawLower.includes(kwLower)) {
+      score += (kwLower.split(" ").length > 1 ? 3 : 2) * weight; // multi-word phrase = stronger signal
+    } else if (fuzzyContains(tokens, kwLower)) {
+      score += 1 * weight; // fuzzy/typo partial credit
+    }
+  });
+  return score;
+}
+
+function findBestMatch(rawText) {
+  const normalised = normaliseText(rawText);
+  const tokens = contentTokens(rawText);
+  const rawLower = " " + normalised + " ";
+
+  if (tokens.length === 0) return null;
+
+  let best = { type: null, score: 0, ref: null };
+
+  // 1) Score against FAQ entries (respecting active category tab)
+  const pool = activeTab === 'all' ? faqs : faqs.filter(f => f.cat === activeTab);
+  pool.forEach(f => {
+    const s = scoreAgainst(tokens, rawLower, f.q, 1);
+    if (s > best.score) best = { type: 'faq', score: s, ref: f };
+  });
+
+  // 2) Score against Departments (own keywords carry more weight — very specific)
+  schools.forEach(s => {
+    s.depts.forEach(d => {
+      const sc = scoreAgainst(tokens, rawLower, [d.name].concat(d._kw), 1.4);
+      if (sc > best.score) best = { type: 'dept', score: sc, ref: d };
+    });
+  });
+
+  // 3) Score against Schools
+  schools.forEach(s => {
+    const sc = scoreAgainst(tokens, rawLower, [s.name].concat(s._kw), 1.2);
+    if (sc > best.score) best = { type: 'school', score: sc, ref: s };
+  });
+
+  // Require a minimum confidence score to avoid wild false positives
+  if (best.score < 2) return null;
+  return best;
+}
+
+function fallback() {
+  return `I'm not sure about that yet 😊 — try asking about:<br><br>
+    📋 <strong>Admissions, programs & cut-off marks</strong><br>
+    🏫 <strong>Schools & departments</strong><br>
+    💰 <strong>Fees & scholarships</strong><br>
+    🏛️ <strong>Campus, accommodation & transportation</strong><br>
+    📝 <strong>Exams & results</strong><br><br>
+    Or visit <a href="https://tasce.edu.ng/site" target="_blank"><strong>tasce.edu.ng/site</strong></a> · 📞 <strong>+234 803 471 4843</strong>`;
+}
+
+function handleInput(text) {
+  if (!text.trim()) return;
+  inpEl.value = '';
+
+  addMsg(text, 'user');
+  showTyping();
+
+  setTimeout(() => {
+    removeTyping();
+    const match = findBestMatch(text);
+
+    if (!match) {
+      addMsg(fallback(), 'bot');
+      return;
+    }
+
+    if (match.type === 'faq') {
+      const ans = match.ref.a();
+      addMsg(ans, 'bot');
+      if (match.ref.qr && match.ref.qr.length) addQR(match.ref.qr);
+
+    } else if (match.type === 'dept') {
+      const d = match.ref;
+      const html = `<span class="tag green">🎓 Department Info</span><br>
+        <div class="dept-detail">
+          <div class="dept-title">${d.emoji} ${d.name}</div>
+          <p>${d.desc}</p>
+        </div>
+        <br><strong>School:</strong> ${d._school}`;
+      addMsg(html, 'bot');
+      addQR(["All Schools?", "Other departments?", "Admissions?"]);
+
+    } else if (match.type === 'school') {
+      const idx = schools.findIndex(s => s.name === match.ref.name);
+      addMsg(schoolHtml(idx), 'bot');
+      addQR(["All Schools?", "Admissions?", "Fees?"]);
+    }
+  }, 820);
+}
+
+function send() { handleInput(inpEl.value); }
+inpEl.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+
+// ── WELCOME ───────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    addMsg(
+      `👋 Welcome to the <strong>SACOETEC Help Assistant!</strong><br><br>
+       I can answer questions about our <strong>Schools & Departments, Admissions, Fees, Campus, Transportation</strong> and <strong>Exams</strong>.<br><br>
+       👩‍🏫 <em>Provost: Dr. Modupe Ayodele Oba-Adenuga</em><br>
+       📍 <em>Omu-Ijebu, via Ijebu-Ode, Ogun State</em> · <a href="https://tasce.edu.ng/site" target="_blank">tasce.edu.ng/site</a>`,
+      'bot'
+    );
+    addQR(["Programs offered?", "Cut-off mark?", "Schools & Departments?", "Accommodation & Transport?"]);
+  }, 400);
+});
+</script>
+</body>
+</html>
